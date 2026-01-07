@@ -1,0 +1,240 @@
+@import "tailwindcss";
+@import "./styles/rarity-effects.css";
+
+/* ========================================
+   shadcn/ui CSS Variables - YugiVault Theme
+   ======================================== */
+
+@theme inline {
+  /* YugiVault Brand Colors */
+  --color-yugi-gold: #d4af37;
+  --color-yugi-gold-light: #f4d03f;
+  --color-yugi-purple: #4a1a7a;
+  --color-yugi-purple-dark: #2d1049;
+  --color-yugi-blue: #1a3a5c;
+  --color-yugi-blue-dark: #0d1f33;
+  --color-yugi-red: #8b1538;
+  --color-yugi-orange: #e67e22;
+
+  /* Dark Theme (default) */
+  --color-background: oklch(0.12 0.02 280);
+  --color-foreground: oklch(0.98 0 0);
+  
+  --color-card: oklch(0.16 0.025 280);
+  --color-card-foreground: oklch(0.98 0 0);
+  
+  --color-popover: oklch(0.14 0.025 280);
+  --color-popover-foreground: oklch(0.98 0 0);
+  
+  --color-primary: oklch(0.78 0.12 85);
+  --color-primary-foreground: oklch(0.15 0.02 280);
+  
+  --color-secondary: oklch(0.22 0.04 280);
+  --color-secondary-foreground: oklch(0.98 0 0);
+  
+  --color-muted: oklch(0.22 0.03 280);
+  --color-muted-foreground: oklch(0.65 0.02 280);
+  
+  --color-accent: oklch(0.25 0.05 280);
+  --color-accent-foreground: oklch(0.98 0 0);
+  
+  --color-destructive: oklch(0.55 0.2 25);
+  --color-destructive-foreground: oklch(0.98 0 0);
+  
+  --color-border: oklch(0.28 0.04 280);
+  --color-input: oklch(0.28 0.04 280);
+  --color-ring: oklch(0.78 0.12 85);
+  
+  /* Radius */
+  --radius: 0.75rem;
+}
+
+/* Base Styles */
+* {
+  border-color: var(--color-border);
+}
+
+body {
+  font-family: 'Rajdhani', 'Inter', system-ui, sans-serif;
+  background: linear-gradient(135deg, #2d1049 0%, #0d1f33 50%, #0a0a12 100%);
+  color: var(--color-foreground);
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Cinzel', 'Georgia', serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-yugi-gold);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-yugi-gold-light);
+}
+
+/* ========================================
+   Custom Animations
+   ======================================== */
+
+@keyframes shine {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+  50% { box-shadow: 0 0 20px 10px rgba(212, 175, 55, 0.2); }
+}
+
+/* Animation Classes */
+.animate-fadeIn { animation: fadeIn 0.2s ease-out; }
+.animate-scaleIn { animation: scaleIn 0.3s ease-out; }
+.animate-slideUp { animation: slideUp 0.3s ease-out; }
+.animate-pulse-gold { animation: pulse-gold 2s infinite; }
+.spinner { animation: spin 1s linear infinite; }
+
+/* ========================================
+   YugiVault Custom Components
+   ======================================== */
+
+/* Card shine effect */
+.card-shine {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shine 3s infinite;
+}
+
+/* Glow effects */
+.glow-gold {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.4), 0 0 40px rgba(212, 175, 55, 0.2);
+}
+
+.glow-purple {
+  box-shadow: 0 0 20px rgba(74, 26, 122, 0.6), 0 0 40px rgba(74, 26, 122, 0.3);
+}
+
+/* Glass morphism card */
+.glass-card {
+  background: rgba(26, 26, 46, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+/* Gradient text */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #d4af37 0%, #f4d03f 50%, #d4af37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Focus ring override */
+*:focus-visible {
+  outline: none;
+  ring: 2px;
+  ring-color: var(--color-ring);
+  ring-offset: 2px;
+}
+
+/* ========================================
+   Component-specific overrides
+   ======================================== */
+
+/* Input styling */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-yugi-gold);
+}
+
+/* Button animations */
+.btn-yugi {
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, var(--color-yugi-gold) 0%, var(--color-yugi-orange) 100%);
+}
+
+.btn-yugi:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.5);
+}
+
+.btn-yugi:active {
+  transform: translateY(0);
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Stagger animation for lists */
+.stagger-item {
+  opacity: 0;
+  animation: slideUp 0.4s ease-out forwards;
+}
+
+.stagger-item:nth-child(1) { animation-delay: 0.05s; }
+.stagger-item:nth-child(2) { animation-delay: 0.1s; }
+.stagger-item:nth-child(3) { animation-delay: 0.15s; }
+.stagger-item:nth-child(4) { animation-delay: 0.2s; }
+.stagger-item:nth-child(5) { animation-delay: 0.25s; }
+.stagger-item:nth-child(6) { animation-delay: 0.3s; }
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
